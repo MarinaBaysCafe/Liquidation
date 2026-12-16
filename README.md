@@ -8,6 +8,7 @@ Petty cash liquidation web app with per-user records.
 - Editable categories and units
 - Sort by date, name or category
 - PDF export
+- Receipt printing on 58/80 mm Bluetooth printers (ESC/POS)
 
 ## Stack
 HTML, CSS and JavaScript modules (no build step), Firebase Auth, Cloud Firestore, GitHub Pages, jsPDF.

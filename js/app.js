@@ -1,4 +1,5 @@
 import {firebaseConfig} from "./firebase-config.js";
+import {receipt,printBluetooth,printRawBT} from "./printer.js";
 const C=['Food ingredients','Drinks & ice','Supplies','Transportation','Utilities','Others'];
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
 import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signOut} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
@@ -37,7 +38,7 @@ td.append(a,b);tr.append(td);return tr}));
 $('#items').replaceChildren(...[...new Set(S.rows.map(r=>r.item).filter(Boolean))].map(x=>new Option(x)));
 $('#dir').textContent=S.desc?'Descending':'Ascending';$('#sort').value=S.sort}
 const calc=()=>$('#sub').value=num(sub({qty:E.qty.value,price:E.price.value}));
-function reset(){edit=null;E.item.value=E.qty.value=E.price.value='';$('#add').textContent='Add item';$('#cancel').hidden=true;calc()}
+function reset(){edit=null;E.item.value=E.qty.value=E.price.value='';$('#add').textContent='+ Add item';$('#cancel').hidden=true;calc()}
 f.oninput=calc;
 E.item.onchange=()=>{const p=[...S.rows].reverse().find(r=>r.item.toLowerCase()===E.item.value.toLowerCase());if(p&&!edit){E.cat.value=p.cat;E.unit.value=p.unit;E.price.value=p.price;calc()}};
 f.onsubmit=e=>{e.preventDefault();const r={id:edit||Date.now()};for(const k of['date','item','cat','qty','unit','price'])r[k]=E[k].value.trim();
@@ -82,3 +83,10 @@ const opt={includeMetadataChanges:true};
 stops=[onSnapshot(settings(),opt,s=>{if(!open&&s.metadata.fromCache)return;if(s.exists())Object.assign(S,s.data());a=true;show()},err),
 onSnapshot(collection(db,'users',uid,'liquidationRows'),opt,q=>{if(!open&&q.metadata.fromCache)return;S.rows=q.docs.map(d=>d.data());b=true;show()},err)];
 });
+
+const slip=()=>{const[spent,end]=totals();return receipt({rows:sorted().map(r=>({...r,date:r.date.slice(5),amount:sub(r)})),start:+S.start,spent,end},+$('#paper').value)};
+$('#bt').onclick=async()=>{const say=t=>$('#msg').textContent=t;
+if(!navigator.bluetooth)return say('This browser can’t use Bluetooth. Use Chrome on Android or a computer.');
+try{say('Printing…');await printBluetooth(slip());say('Sent to printer.')}
+catch(e){say(e.name==='NotFoundError'?'':'Printing failed. Check that the printer is on and in range. On Android, you can also try RawBT.')}};
+$('#rawbt').hidden=!/Android/i.test(navigator.userAgent);$('#rawbt').onclick=()=>printRawBT(slip());

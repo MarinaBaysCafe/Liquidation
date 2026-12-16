@@ -14,6 +14,7 @@ flowchart LR
 | index.html | Page markup |
 | css/styles.css | Theme (light and dark) |
 | js/app.js | Auth, data sync, interface, PDF export |
+| js/printer.js | ESC/POS receipt and Bluetooth printing |
 | js/firebase-config.js | Firebase project settings |
 | assets/logo.png | Logo |
 | firestore.rules | Reference copy, not deployed |
