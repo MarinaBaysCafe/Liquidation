@@ -1,0 +1,16 @@
+:root{--bg:#eef3f5;--card:#fff;--ink:#3a2317;--sea:#1d5b82;--tan:#c49a6c;--line:#d5dee3;--bad:#b3261e;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17100c;--card:#241a14;--ink:#f3e9df;--sea:#7cbbe0;--line:#44342a;--bad:#ff8a80;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#17100c;--card:#241a14;--ink:#f3e9df;--sea:#7cbbe0;--line:#44342a;--bad:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Figtree,system-ui,sans-serif;padding:16px}
+main{max-width:980px;margin:auto}header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:4px solid var(--sea);padding-bottom:12px}
+header img{width:60px;height:60px;background:#fff;border-radius:50%;padding:4px}h1{font:600 1.6rem Fraunces,serif;margin:0;flex:1}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px;min-width:0}
+button{cursor:pointer;font-weight:600}.go{background:#1d5b82;color:#fff;border-color:#1d5b82}
+:focus-visible{outline:2px solid var(--tan);outline-offset:2px}label{display:grid;gap:3px;font-size:.85rem}
+.cash{display:flex;gap:24px;flex-wrap:wrap;align-items:end;margin:14px 0}.cash output{font:600 1.5rem Fraunces,serif;display:block}
+#f{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;background:var(--card);border-top:4px solid var(--tan);padding:12px;border-radius:8px;align-items:end}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 8px}.wrap{overflow-x:auto;background:var(--card);border-radius:8px}
+table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--sea)}.n{text-align:right;font-variant-numeric:tabular-nums}td button{padding:2px 8px;border:0;color:var(--sea)}.miss{color:var(--bad);font-weight:600}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;width:min(360px,92vw)}dialog div{display:flex;gap:6px;margin:6px 0}dialog input{flex:1}
+[hidden]{display:none!important}#auth{max-width:340px;margin:24px auto;display:grid;gap:10px}

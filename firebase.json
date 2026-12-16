@@ -1,0 +1,1 @@
+{ "hosting": { "site": "mbc-liquidation", "public": "public", "ignore": ["**/.*"] } }

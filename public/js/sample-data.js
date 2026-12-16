@@ -1,0 +1,3 @@
+const seed='26|Hipon|0||110;26|Pusit|0||130;26|Transpo|3||60;26|Kangkong|0||10;26|Gabi|0||15;26|Take out box|2||125;26|Water Round|1||75;26|Ice Tube|1||130;26|Unknown|5||21;26|Unknown|5||42;26|Denorado|0||1350;26|Water Bill|4||2954;26|Parsley|0||;26|Bread|0||;26|Ajinomoto|0||;26|Knorr Vegetable|0||;26|CDO Ham|0||;26|Paper Towel|2||65;26||5||32;26|Itlog na Pula|0||32;28|Sili|0|1|60;28|Kamatis|0|1|30;28|EyeOz|5|1|99;28|Sweet Chili Sauce|0|4|44.25;28|Washed Sugar|0|1|68;28|White Sugar|0|1|75';
+export const C=['Food ingredients','Drinks & ice','Supplies','Transportation','Utilities','Others'];
+export const samples=()=>seed.split(';').map((r,i)=>{const[d,item,c,qty,price]=r.split('|');return{id:i+1,date:'2026-11-'+d,item,cat:C[c],qty,unit:'',price}});
