@@ -10,22 +10,15 @@ Petty cash liquidation web app with per-user records.
 - PDF export
 
 ## Stack
-HTML, CSS and JavaScript modules (no build step), Firebase Auth, Cloud Firestore, Firebase Hosting, jsPDF.
+HTML, CSS and JavaScript modules (no build step), Firebase Auth, Cloud Firestore, GitHub Pages, jsPDF.
 
 ## Run locally
-    npx serve public
+    npx serve .
 This uses the live Firebase project, so changes are real data.
 
-## Deploy
-Turn on Email/Password under Authentication > Sign-in method, then:
-
-    npm install -g firebase-tools
-    firebase login
-    firebase hosting:sites:create mbc-liquidation
-    firebase deploy --only hosting
-
-Create the site only once. If the name is taken, choose another and update `firebase.json`.
-
-**Shared project:** always keep `--only hosting`, so other apps’ settings are left alone.
+## Deploy with GitHub Pages
+1. Push to the `main` branch of a public repository.
+2. Open Settings > Pages, choose **Deploy from a branch**, then `main` and `/ (root)`.
+3. In Firebase, turn on Email/Password under Authentication > Sign-in method.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).

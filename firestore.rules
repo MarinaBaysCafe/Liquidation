@@ -1,5 +1,5 @@
 // Reference copy of the rules in use. This project is shared with other apps,
-// so firebase.json deliberately does not deploy this file.
+// so don’t deploy this file over the live rules.
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {

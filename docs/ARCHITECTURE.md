@@ -2,7 +2,7 @@
 
 ```mermaid
 flowchart LR
-  U[Browser] -->|static files| H[Firebase Hosting]
+  U[Browser] -->|static files| H[GitHub Pages]
   U -->|sign in| A[Firebase Auth]
   U <-->|read and write| F[(Cloud Firestore)]
   U -->|generated locally| P[PDF file]
@@ -11,13 +11,11 @@ flowchart LR
 ## Files
 | Path | Purpose |
 |---|---|
-| public/index.html | Page markup |
-| public/css/styles.css | Theme (light and dark) |
-| public/js/app.js | Auth, data sync, interface, PDF export |
-| public/js/firebase-config.js | Firebase project settings |
-| public/js/sample-data.js | Default categories and Nov 26–28 rows |
-| public/assets/logo.png | Logo |
-| firebase.json, .firebaserc | Hosting setup |
+| index.html | Page markup |
+| css/styles.css | Theme (light and dark) |
+| js/app.js | Auth, data sync, interface, PDF export |
+| js/firebase-config.js | Firebase project settings |
+| assets/logo.png | Logo |
 | firestore.rules | Reference copy, not deployed |
 
 ## Data model
