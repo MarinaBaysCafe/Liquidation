@@ -3,7 +3,7 @@
 ```mermaid
 flowchart LR
   U[Browser] -->|static files| H[GitHub Pages]
-  U -->|sign in| A[Firebase Auth]
+  U -->|optional Google sign-in| A[Firebase Auth]
   U <-->|read and write| F[(Cloud Firestore)]
   U -->|generated locally| P[PDF file]
 ```
@@ -25,9 +25,9 @@ flowchart LR
 Subtotals and totals are calculated in the browser and not stored. An empty quantity counts as 1.
 
 ## Flow
-1. Auth state changes to signed in.
-2. The app listens to the settings document and the rows collection.
-3. The interface appears once both have loaded from the server.
+1. Guests use `localStorage` in their browser.
+2. After Google sign-in, the app listens to that user’s settings and rows.
+3. On sign-in, it offers to move guest items into the account.
 4. Each add, edit or delete writes one document. Renaming a category or unit writes matching rows in batches.
 
 ## Security
