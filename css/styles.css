@@ -52,13 +52,14 @@ footer{color:var(--mute);font-size:.8rem;text-align:center;padding:4px 0 20px}
 [hidden]{display:none!important}
 .cash{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .cash output{display:block;font:700 1.4rem Georgia,serif;padding-top:4px}
-#f{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-#f .wide{grid-column:span 2}
-#f .add{grid-column:1/-1;justify-self:start}
+#f{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+#f label{grid-column:span 2;min-width:0}#f .half{grid-column:span 3}#f .full{grid-column:1/-1}
+.amt{font-size:1.1rem}
+.out{display:flex;flex-wrap:wrap;gap:8px}.out select{width:auto}
+#msg{position:fixed;left:16px;right:16px;bottom:16px;margin:0;padding:10px 14px;border-radius:10px;background:var(--deep);color:#fff;text-align:center;z-index:5}#msg:empty{display:none}
 .tools{margin:0 0 10px}.tools select{width:auto}
 .scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:.9rem}
 th,td{padding:8px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:400;border-bottom:2px solid var(--teal)}
 .n{text-align:right;font-variant-numeric:tabular-nums}.miss{color:#b3261e;font-weight:700}
 td button{border:0;background:none;color:var(--teal);font:inherit;cursor:pointer}
 dialog div{display:flex;gap:6px;margin:6px 0}dialog button{font:inherit;color:var(--teal);background:none;border:1px solid var(--line);border-radius:8px;cursor:pointer;padding:6px 10px}
-@media(max-width:620px){#f{grid-template-columns:1fr 1fr}#f .wide{grid-column:1/-1}}

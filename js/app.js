@@ -62,8 +62,8 @@ doc.autoTable({startY:41,theme:'striped',alternateRowStyles:{fillColor:[234,242,
 if(preview)window.open(doc.output('bloburl'),'_blank');else doc.save('liquidation.pdf')
 }catch(e){$('#msg').textContent='The PDF wasn’t saved. Press Create PDF to try again.'}};
 $('#pdf').onclick=()=>makePdf();$('#prev').onclick=()=>makePdf(true);
-f.onkeydown=e=>{if(e.key!=='Enter'||e.target.tagName==='BUTTON')return;e.preventDefault();if(e.target.name==='unit')return f.requestSubmit();
-const order=['date','item','cat','price','qty','unit'];E[order[order.indexOf(e.target.name)+1]].focus()};
+f.onkeydown=e=>{if(e.key!=='Enter'||e.target.tagName==='BUTTON')return;e.preventDefault();
+const next={item:'qty',qty:'price'}[e.target.name];next?E[next].focus():f.requestSubmit()};
 const n=new Date();E.date.value=new Date(n-n.getTimezoneOffset()*6e4).toISOString().slice(0,10);calc();
 const say=t=>$('#msg').textContent=t;
 $('#in').onclick=()=>{say('');signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>{if(e.code!=='auth/popup-closed-by-user')say(e.code==='auth/unauthorized-domain'?'Add this site to Authorized domains in Firebase.':'Sign-in failed ('+e.code+').')})};

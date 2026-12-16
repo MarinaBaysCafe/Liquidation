@@ -9,15 +9,15 @@
 <div id="app" hidden><p id="who"></p>
 <section class="card cash"><div><label for="start">Starting cash (₱)</label><input id="start" type="number" step="any"></div><div>Total spent<output id="spent"></output></div><div>Ending cash<output id="end"></output></div></section>
 <section class="card"><form id="f" autocomplete="off">
-<label>Date<input name="date" type="date" required></label>
-<label class="wide">Item<input name="item" list="items" required></label><datalist id="items"></datalist>
-<label>Category<select name="cat"></select></label>
-<label>Price per piece<input name="price" type="number" step="any" min="0" inputmode="decimal"></label>
-<label>Quantity<input name="qty" type="number" step="any" min="0" inputmode="decimal"></label>
+<label class="full">Item<input name="item" list="items" required enterkeyhint="next"></label><datalist id="items"></datalist>
+<label>Qty<input name="qty" type="number" step="any" min="0" inputmode="decimal" placeholder="1" enterkeyhint="next"></label>
 <label>Unit<select name="unit"></select></label>
-<label>Amount<input id="sub" readonly tabindex="-1"></label>
-<button class="b add" id="add">+ Add item</button><button type="button" class="b" id="cancel" hidden>Cancel edit</button></form>
-<div class="bar"><button class="b p" id="pdf" hidden>Create PDF</button><button class="b" id="prev">Preview PDF</button><button class="b" id="bt">Print receipt</button><button class="b" id="rawbt" hidden>Print with RawBT</button><select id="paper" aria-label="Paper width" style="width:auto"><option value="32">58 mm paper</option><option value="48">80 mm paper</option></select></div></section>
+<label>Price (₱)<input name="price" type="number" step="any" min="0" inputmode="decimal" enterkeyhint="done"></label>
+<label class="half">Category<select name="cat"></select></label>
+<label class="half">Date<input name="date" type="date" required></label>
+<div class="full amt">Amount <output id="sub"></output></div>
+<button class="b p full" id="add">+ Add item</button><button type="button" class="b full" id="cancel" hidden>Cancel edit</button></form></section>
+<section class="card out"><button class="b p" id="bt">Print receipt</button><button class="b" id="rawbt" hidden>Print with RawBT</button><select id="paper" aria-label="Paper width"><option value="32">58 mm paper</option><option value="48">80 mm paper</option></select><button class="b" id="pdf" hidden>Create PDF</button><button class="b" id="prev">Preview PDF</button></section>
 <section class="card"><h2>Items</h2>
 <div class="bar tools"><select id="sort" aria-label="Sort by"><option value="date">Sort by date</option><option value="item">Sort by name</option><option value="cat">Sort by category</option></select><button class="b s" id="dir">Ascending</button><button class="b s" data-list="cats">Edit categories</button><button class="b s" data-list="units">Edit units</button><button class="b s" id="undo" hidden>Undo delete</button></div>
 <div class="scroll"><table><thead><tr><th>Date<th>Item<th>Category<th class="n">Qty<th>Unit<th class="n">Price<th class="n">Amount<th></thead><tbody id="rows"></tbody></table></div></section>
